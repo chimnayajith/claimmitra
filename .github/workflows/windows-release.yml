@@ -22,7 +22,10 @@ jobs:
           $version = "${{ github.ref_name }}" -replace '^v', ''
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Use a tag like v1.2.3" }
           "version=$version" >> $env:GITHUB_OUTPUT
-
+      - name: Install unzip
+        shell: pwsh
+        run: choco install unzip --yes --no-progress
+        
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
