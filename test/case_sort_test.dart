@@ -46,6 +46,49 @@ void main() {
       'unnumbered-2026',
     ]);
   });
+
+  test(
+    'sorts numbered cases by case sequence and unnumbered by received date',
+    () {
+      final cases = [
+        _case('unnumbered-new', null, DateTime(2025, 12, 1)),
+        _case('number-10', '10/2025', DateTime(2025, 1, 1)),
+        _case('number-2', '2/2025', DateTime(2025, 11, 1)),
+        _case('unnumbered-old', null, DateTime(2025, 2, 1)),
+        _case('number-1', '1/2025', DateTime(2025, 10, 1)),
+      ]..sort(compareCasesForChronologicalList);
+
+      expect(cases.map((c) => c.id).toList(), [
+        'number-1',
+        'number-2',
+        'number-10',
+        'unnumbered-old',
+        'unnumbered-new',
+      ]);
+    },
+  );
+
+  test(
+    'reverses numbered sequence and received-date order when newest first',
+    () {
+      final cases =
+          [
+            _case('unnumbered-old', null, DateTime(2025, 2, 1)),
+            _case('number-1', '1/2025', DateTime(2025, 10, 1)),
+            _case('unnumbered-new', null, DateTime(2025, 12, 1)),
+            _case('number-2', '2/2025', DateTime(2025, 11, 1)),
+          ]..sort(
+            (a, b) => compareCasesForChronologicalList(a, b, descending: true),
+          );
+
+      expect(cases.map((c) => c.id).toList(), [
+        'number-2',
+        'number-1',
+        'unnumbered-new',
+        'unnumbered-old',
+      ]);
+    },
+  );
 }
 
 CaseRecord _case(String id, String? caseNumber, DateTime receivedDate) {

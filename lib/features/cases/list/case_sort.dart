@@ -77,6 +77,15 @@ int compareCasesForChronologicalList(
 
   if (aHasNumber != bHasNumber) return aHasNumber ? -1 : 1;
 
+  if (aHasNumber && bHasNumber && aParts != null && bParts != null) {
+    final sequenceComparison = int.parse(aParts.group(1)!).compareTo(
+      int.parse(bParts.group(1)!),
+    );
+    if (sequenceComparison != 0) {
+      return descending ? -sequenceComparison : sequenceComparison;
+    }
+  }
+
   final aDate = a.receivedDate;
   final bDate = b.receivedDate;
   if (aDate == null && bDate != null) return 1;
